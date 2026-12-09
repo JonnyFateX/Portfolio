@@ -75,6 +75,7 @@ function buildPreview(key){
 
 function renderSlot(item){
     const slot = item.querySelector(".work-detail-preview")
+    if(slot.hasAttribute("data-static")) return
     slot.replaceChildren(buildPreview(item.dataset.preview))
 }
 

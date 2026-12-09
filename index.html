@@ -135,6 +135,9 @@
                                 <ul class="work-stack" aria-label="Tech stack">
                                     <li>Astro</li><li>Preact</li><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>Playwright</li>
                                 </ul>
+                                <a class="work-link" href="https://nonygram.app" target="_blank" rel="noopener">
+                                    Play at nonygram.app<span class="work-link-arrow" aria-hidden="true">↗</span>
+                                </a>
                             </div>
                             <div class="work-detail-preview" data-preview-slot="nony"></div>
                         </div>
@@ -150,21 +153,25 @@
                     <div class="work-detail" id="work-detail-paquetes" role="region" aria-label="Paquetes de Liberación details">
                         <div class="work-detail-inner">
                             <div class="work-detail-text">
-                                <p class="work-tagline">From ticket to release package in one click.</p>
+                                <p class="work-tagline">Built for the company I work at today.</p>
                                 <p>
-                                    A Windows and Mac app that builds the delivery package for a ticket. Add SQL scripts one by one and it detects
-                                    each object, writes its backup and rollback, and zips everything following the team's release standard.
+                                    An internal desktop app that lets me develop fast and get it right the first time, because every delivery already
+                                    follows the company's requirements. I add a ticket's SQL scripts one by one and it detects each object, writes its
+                                    backup and rollback, and packs everything as the company's release standard asks.
                                 </p>
                                 <ul class="work-highlights">
-                                    <li>Fixed rule engine, no AI: same input, same package</li>
-                                    <li>Instructions, time log and folder tree generated live</li>
-                                    <li>Rust types shared with the UI through ts-rs</li>
+                                    <li>The company's release rules built in, so no package goes out incomplete</li>
+                                    <li>Instructions, time log and ticket folder generated as I work</li>
+                                    <li>Fixed rule engine with Rust types shared with the UI</li>
                                 </ul>
                                 <ul class="work-stack" aria-label="Tech stack">
                                     <li>Tauri</li><li>Rust</li><li>React</li><li>TypeScript</li><li>SQL</li>
                                 </ul>
                             </div>
-                            <div class="work-detail-preview" data-preview-slot="paquetes"></div>
+                            <figure class="work-detail-preview work-shot" data-static>
+                                <img src="./assets/projects/paquetes-app.jpg" width="1440" height="860" loading="lazy" alt="Paquetes de Liberación showing a ticket, its folder with SQL scripts and the form to add a new script">
+                                <figcaption>Ticket detail · sample data</figcaption>
+                            </figure>
                         </div>
                     </div>
                 </li>
