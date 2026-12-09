@@ -158,3 +158,31 @@ p{
         outline-color: var(--outline-color);
     }
 }
+/* keyboard focus */
+:focus-visible{
+    outline: 2px solid var(--main-color);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* active section in the nav */
+.nav-link.is-active{
+    text-decoration-color: var(--main-color);
+}
+
+/* honour the system setting to reduce motion */
+@media (prefers-reduced-motion: reduce){
+    html{
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after{
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+    }
+    .hero-box{
+        display: none;
+    }
+}
