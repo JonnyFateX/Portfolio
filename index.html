@@ -5,13 +5,13 @@
     <link rel="stylesheet" href="./stylesheets/index.css">
     <link rel="stylesheet" href="./stylesheets/header.css">
     <link rel="stylesheet" href="./stylesheets/section.css">
-    <link rel="stylesheet" href="./stylesheets/article.css">
+    <link rel="stylesheet" href="./stylesheets/projects.css">
     <link rel="stylesheet" href="./stylesheets/hero.css">
     <link rel="stylesheet" href="./stylesheets/animations.css">
     <link rel="stylesheet" href="./carroussel-files/splide.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=JetBrains+Mono:wght@400;500&family=Patrick+Hand&display=swap" rel="stylesheet">
     <meta charset="UTF-8" />
     <meta content='#14001a' name='theme-color'/>
     <meta name = "mobile-web-app-capable" content = "yes">
@@ -106,22 +106,155 @@
             </div>
         </section>
         <section id="projects" class="section">
-            <h1 class="projects-header">Projects</h1>
-            <article class="project-article">
-                <h1>MyAnimeRecommendations</h1>
-                <img class="article-img img-desktop" src="./assets/images/mar.PNG" alt="MyAnimeRecommendations home screen">
-                <img class="article-img img-mobile" src="./assets/images/mar_mobile.jpg" alt="MyAnimeRecommendations home screen">
-                <div class="article-info">
-                    <p>
-                        <span class="article-subheader">Swipe, Swipe, Swipe.</span>
-                        <br>
-                        Interested in TV shows or movies? Got a favorite genre? Look up animes based on your preferences. Save the most appealing animes to your watchlist. Consult more information and where to watch them. MAR redirects you to your favorite streaming platform.
-                    </p>
-                    <a class="article-link" href="https://myanimerecommendations.com" target="_blank">
-                        <img src="./assets/icons/link.svg" alt="MyAnimeRecommendations link">
-                    </a>
+            <div class="work-heading">
+                <h1 class="projects-header">Selected <span class="accent">work</span></h1>
+                <p class="work-intro">Web, desktop and mobile. Each project gets its own look.</p>
+            </div>
+
+            <ol class="work-list" id="work-list">
+                <li class="work-item" data-preview="nony">
+                    <button class="work-row" aria-expanded="false" aria-controls="work-detail-nony">
+                        <span class="work-index">01</span>
+                        <span class="work-name">Nony</span>
+                        <span class="work-meta">Web · Daily puzzle game</span>
+                        <span class="work-arrow" aria-hidden="true"></span>
+                    </button>
+                    <div class="work-detail" id="work-detail-nony" role="region" aria-label="Nony details">
+                        <div class="work-detail-inner">
+                            <div class="work-detail-text">
+                                <p class="work-tagline">A new nonogram every day, Wordle style.</p>
+                                <p>
+                                    Solve the daily puzzle in each size and the grid reveals an illustration of Nony that joins your collection.
+                                    During weekly collaborations a guest artist draws a 32×32 mural split into four pieces.
+                                </p>
+                                <ul class="work-highlights">
+                                    <li>Pure game engine with clues, rules, timer and solver</li>
+                                    <li>Google sign-in to sync your collection across devices</li>
+                                    <li>Installable PWA in Spanish and English</li>
+                                </ul>
+                                <ul class="work-stack" aria-label="Tech stack">
+                                    <li>Astro</li><li>Preact</li><li>TypeScript</li><li>Cloudflare Workers</li><li>D1</li><li>Playwright</li>
+                                </ul>
+                            </div>
+                            <div class="work-detail-preview" data-preview-slot="nony"></div>
+                        </div>
+                    </div>
+                </li>
+                <li class="work-item" data-preview="paquetes">
+                    <button class="work-row" aria-expanded="false" aria-controls="work-detail-paquetes">
+                        <span class="work-index">02</span>
+                        <span class="work-name">Paquetes de Liberación</span>
+                        <span class="work-meta">Desktop · Release tooling</span>
+                        <span class="work-arrow" aria-hidden="true"></span>
+                    </button>
+                    <div class="work-detail" id="work-detail-paquetes" role="region" aria-label="Paquetes de Liberación details">
+                        <div class="work-detail-inner">
+                            <div class="work-detail-text">
+                                <p class="work-tagline">From ticket to release package in one click.</p>
+                                <p>
+                                    A Windows and Mac app that builds the delivery package for a ticket. Add SQL scripts one by one and it detects
+                                    each object, writes its backup and rollback, and zips everything following the team's release standard.
+                                </p>
+                                <ul class="work-highlights">
+                                    <li>Fixed rule engine, no AI: same input, same package</li>
+                                    <li>Instructions, time log and folder tree generated live</li>
+                                    <li>Rust types shared with the UI through ts-rs</li>
+                                </ul>
+                                <ul class="work-stack" aria-label="Tech stack">
+                                    <li>Tauri</li><li>Rust</li><li>React</li><li>TypeScript</li><li>SQL</li>
+                                </ul>
+                            </div>
+                            <div class="work-detail-preview" data-preview-slot="paquetes"></div>
+                        </div>
+                    </div>
+                </li>
+                <li class="work-item" data-preview="stickgym">
+                    <button class="work-row" aria-expanded="false" aria-controls="work-detail-stickgym">
+                        <span class="work-index">03</span>
+                        <span class="work-name">StickGym</span>
+                        <span class="work-meta">Mobile · Workout tracker</span>
+                        <span class="work-arrow" aria-hidden="true"></span>
+                    </button>
+                    <div class="work-detail" id="work-detail-stickgym" role="region" aria-label="StickGym details">
+                        <div class="work-detail-inner">
+                            <div class="work-detail-text">
+                                <p class="work-tagline">Log your sets without opening the app.</p>
+                                <p>
+                                    An iOS and Android gym tracker drawn in pencil. Sets, reps and weight are logged from a home screen widget
+                                    with a back / next stepper, and your progress lives only on your phone.
+                                </p>
+                                <ul class="work-highlights">
+                                    <li>Home screen widget with Glance (Android) and WidgetKit (iOS)</li>
+                                    <li>Rest timer with notification actions and Live Activity</li>
+                                    <li>Routines, history, progress charts and kg/lb</li>
+                                </ul>
+                                <ul class="work-stack" aria-label="Tech stack">
+                                    <li>Flutter</li><li>Dart</li><li>Kotlin</li><li>Swift</li><li>SQLite</li>
+                                </ul>
+                            </div>
+                            <div class="work-detail-preview" data-preview-slot="stickgym"></div>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="work-float" id="work-float" aria-hidden="true">
+                <div class="work-float-card" id="work-float-card"></div>
+            </div>
+
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                <filter id="pencil">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2"/>
+                </filter>
+            </svg>
+
+            <template id="preview-nony">
+                <div class="preview preview-nony">
+                    <div class="nony-board">
+                        <span class="nony-corner"><img src="./assets/projects/nony.svg" alt="" width="28" height="28"></span>
+                        <span class="nony-clues nony-clues-top"></span>
+                        <span class="nony-clues nony-clues-left"></span>
+                        <span class="nony-grid"></span>
+                    </div>
+                    <span class="preview-caption">nony · daily 8×8</span>
                 </div>
-            </article>
+            </template>
+            <template id="preview-paquetes">
+                <div class="preview preview-paquetes">
+                    <div class="term">
+                        <div class="term-bar"><span></span><span></span><span></span><img src="./assets/projects/paquetes.svg" alt="" width="18" height="18"></div>
+                        <pre class="term-body"><span class="t-line"><span class="t-prompt">$</span> add 123521 sp_ventas.sql</span>
+<span class="t-line t-dim">  detected: stored procedure</span>
+<span class="t-line">123521_TEXTIL-AGS/</span>
+<span class="t-line">├─ Instrucciones.txt</span>
+<span class="t-line">├─ ScriptsSQL/</span>
+<span class="t-line">│  ├─ SQL Create Backup.sql</span>
+<span class="t-line">│  └─ SQL Rollback.sql</span>
+<span class="t-line">└─ Bitacora.xlsx</span>
+<span class="t-line t-ok">✓ 123521_TEXTIL-AGS_20261008.zip</span></pre>
+                    </div>
+                    <span class="preview-caption">paquetes · release v2</span>
+                </div>
+            </template>
+            <template id="preview-stickgym">
+                <div class="preview preview-stickgym">
+                    <svg class="sketch" viewBox="0 0 220 150" role="img" aria-label="Pencil sketch of a dumbbell and a logged set">
+                        <g class="sketch-lines">
+                            <path d="M38 62 L38 98 M30 68 L30 92 M46 56 L46 104"/>
+                            <path d="M174 62 L174 98 M182 68 L182 92 M166 56 L166 104"/>
+                            <path d="M46 80 C80 78 130 82 166 80"/>
+                            <path d="M20 128 C70 124 150 132 200 127"/>
+                        </g>
+                    </svg>
+                    <div class="sketch-widget">
+                        <span class="sketch-title">Bench press</span>
+                        <span class="sketch-set">set 3 · 10 reps · 60 kg</span>
+                        <span class="sketch-buttons"><span>back</span><span>next</span></span>
+                    </div>
+                    <span class="preview-caption">stickgym · widget</span>
+                </div>
+            </template>
         </section>
         <section id="contact" class="section">
             <button class="contact-button">
@@ -152,6 +285,7 @@
     <script type="module" src="./scripts/images.js"></script>
     <script type="module" src="./scripts/clipboard.js"></script>
     <script type="module" src="./scripts/section_visibility.js"></script>
+    <script type="module" src="./scripts/projects.js"></script>
     <script src="./carroussel-files/splide.min.js"></script>
     <script>
         document.addEventListener( 'DOMContentLoaded', function() {
