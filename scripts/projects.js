@@ -67,7 +67,7 @@ function buildPreview(key){
     const node = template.content.firstElementChild.cloneNode(true)
     if(key === "nony"){
         fillNony(node)
-    }else if(key === "paquetes"){
+    }else if(key === "shipcrate"){
         node.querySelectorAll(".t-line").forEach((line, i) => line.style.setProperty("--i", i))
     }
     return node
@@ -96,6 +96,21 @@ items.forEach(item => {
         setOpen(item, willOpen)
         if(willOpen) hideFloat()
     })
+})
+
+/* links elsewhere on the page (the about terminal) open a project and scroll to it */
+document.addEventListener("click", event => {
+    const link = event.target.closest("[data-open-project]")
+    if(!link) return
+    const item = items.find(it => it.dataset.preview === link.dataset.openProject)
+    if(!item) return
+    event.preventDefault()
+    items.forEach(other => {
+        if(other !== item && other.classList.contains("is-open")) setOpen(other, false)
+    })
+    if(!item.classList.contains("is-open")) setOpen(item, true)
+    item.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" })
+    item.querySelector(".work-row").focus({ preventScroll: true })
 })
 
 /* floating preview that trails the cursor */

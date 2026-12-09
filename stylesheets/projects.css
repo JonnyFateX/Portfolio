@@ -417,8 +417,8 @@
     100%{ background: var(--main-color); transform: scale(1); }
 }
 
-/* paquetes: terminal types the package */
-.preview-paquetes{
+/* shipcrate: terminal types the package */
+.preview-shipcrate{
     padding: 14px;
 }
 
@@ -615,4 +615,9 @@ a.work-link{
     a.work-link:hover .work-link-arrow{
         transform: translate(2px, -2px);
     }
+}
+
+/* keep a scrolled-to project clear of the fixed header */
+.work-item{
+    scroll-margin-top: 96px;
 }

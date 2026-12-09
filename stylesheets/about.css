@@ -1,0 +1,201 @@
+/* about: lead, body and the "solved" terminal */
+.about-lead{
+    margin: 1.5rem 0 1rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.about-body p{
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+    max-width: 62ch;
+}
+
+.about-body .about-cta{
+    font-weight: 400;
+    color: var(--main-color);
+}
+
+/* terminal */
+.solved{
+    margin: 2.5rem 0 5rem;
+    border: 1px solid var(--main-color);
+    border-radius: 10px;
+    background: var(--article-background);
+    overflow: hidden;
+}
+
+.solved-bar{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    background: #1d0027;
+}
+
+.solved-dots{
+    display: flex;
+    gap: 6px;
+}
+
+.solved-dots span{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--work-line, #5e3d66);
+}
+
+.solved-title{
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--subheading-color);
+}
+
+.solved-toggle{
+    margin-left: auto;
+    min-height: 32px;
+    padding: 0.2rem 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--main-color);
+    background: transparent;
+    border: 1px solid var(--work-line, #5e3d66);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+}
+
+@media (hover: hover){
+    .solved-toggle:hover{
+        border-color: var(--main-color);
+    }
+}
+
+.solved-log{
+    list-style: none;
+    padding: 1rem 1.1rem 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.s-pair{
+    margin-top: 0.85rem;
+}
+
+.s-line{
+    display: block;
+    color: var(--text-color);
+}
+
+.s-line span,
+.s-line a{
+    font-size: inherit;
+}
+
+.s-prompt,
+.s-tag{
+    color: var(--subheading-color);
+}
+
+.s-tag{
+    display: inline-block;
+    min-width: 8ch;
+}
+
+.s-ok{
+    color: var(--main-color);
+}
+
+.solved-log a{
+    font-family: inherit;
+    color: var(--main-color);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+}
+
+@media (hover: hover){
+    .solved-log a:hover{
+        text-decoration-color: var(--main-color);
+    }
+}
+
+.s-cursor{
+    color: var(--main-color);
+    animation: s-blink 1s steps(1) infinite;
+}
+
+@keyframes s-blink{
+    50%{ opacity: 0; }
+}
+
+/* typing: only when JS armed it, so the text is always there without JS */
+.solved.is-armed .s-line{
+    clip-path: inset(0 100% 0 0);
+}
+
+.solved.is-armed.is-running .s-line{
+    animation: s-type var(--dur, 1s) steps(var(--n, 30), end) var(--delay, 0s) forwards;
+}
+
+.solved.is-paused .s-line,
+.solved:hover .s-line,
+.solved:focus-within .s-line{
+    animation-play-state: paused;
+}
+
+@keyframes s-type{
+    to{ clip-path: inset(0 0 0 0); }
+}
+
+/* desktop types line by line; narrow screens fade lines in instead, since they wrap */
+@media (min-width: 760px){
+    .s-line{
+        width: fit-content;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 759px){
+    .solved.is-armed .s-line{
+        clip-path: none;
+        opacity: 0;
+    }
+    .solved.is-armed.is-running .s-line{
+        animation: s-fade 0.5s ease var(--delay, 0s) forwards;
+    }
+    .solved-log{
+        font-size: 0.82rem;
+    }
+}
+
+@keyframes s-fade{
+    from{ opacity: 0; transform: translateY(6px); }
+    to{ opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .solved-toggle{
+        display: none;
+    }
+}
+
+/* hero: hint under the profile picture */
+.pfp-wrap{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.pfp-hint{
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--subheading-color);
+    opacity: 0;
+    animation: fade-in 0.6s ease forwards 9s;
+}
