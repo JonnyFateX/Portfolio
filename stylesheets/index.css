@@ -15,10 +15,6 @@
     /* header */
     --header-background-color: #1d0027dc;
     --menu-background-color: #23002fa8;
-    /* online */
-    --online-pulse-color: #ea9bfe;
-    --online-pulse-background: #5e3d66;
-    --online-standby-color: #a570af;
     /* scrollbar */
     --scrollbar-background: #1d0027;
     --scrollbar-color: #5e3d66;
@@ -134,20 +130,6 @@ p{
 
 .spin{
     transform: rotate(calc(360deg*20));
-}
-
-/* online indicator */
-.online{
-    height: 18px;
-    width: 18px;
-    border: 4.8px solid var(--background-color);;
-    display: inline-block;
-    border-radius: 50%;
-    animation: pulse 5s ease infinite;
-    -webkit-animation: pulse 5s ease infinite;
-    -o-animation: pulse 5s ease infinite;
-    -moz-animation: pulse 5s ease infinite;
-    margin-right: 8px;
 }
 
 @media (hover: hover){  

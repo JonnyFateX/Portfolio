@@ -1,27 +1,3 @@
-/* pulse */
-@keyframes pulse{
-    0%{
-        background-color: var(--online-standby-color);
-        border-color: var(--background-color);
-    }
-    20%{
-        background-color: var(--online-pulse-color);
-        border-color: var(--online-pulse-background);
-    }
-    30%{
-        background-color: var(--online-pulse-color);
-        border-color: var(--online-pulse-background);
-    }
-    50%{
-        background-color: var(--online-standby-color);
-        border-color: var(--background-color);
-    }
-    100%{
-        background-color: var(--online-standby-color);
-        border-color: var(--background-color);
-    }
-}
-
 /* fade in */
 @keyframes fade-in{
     0%{
